@@ -1,0 +1,31 @@
+# macOS and editor/office temporary files
+.DS_Store
+._*
+.~lock.*#
+~$*
+*.swp
+*.swo
+*~
+
+# Generated embedded build output (keep source and project configuration)
+/Debug/
+/Release/
+*.o
+*.d
+*.elf
+*.map
+*.list
+*.su
+
+# Local Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local IDE workspace and credentials
+.metadata/
+.env
+.env.*
+!.env.example
+.aws/

@@ -1,0 +1,107 @@
+
+------------------------------------------------------------
+       |\                 |\
+   ____|_\____        ____|_\____
+   \_________/        \_________/
+ ~~~~~~~  ~~~~~~~  ~~~~~~~  ~~~~~~~
+
+             A WALK THROUGH KOCHI
+      The Lost Treasure of Kappiri Muthappan
+
+A fictional adventure inspired by Fort Kochi folklore.
+Find a forgotten Portuguese treasure and choose its fate.
+
+[1] Start   [q] Quit
+Type a choice, then press Enter. Type help for controls.
+> 
+------------------------------------------------------------
+CHOOSE YOUR JOURNEY
+[1] Normal - explore Fort Kochi with an empty inventory
+[2] Demo   - begin at the shrine with key and clues
+[b] Back
+> 
+------------------------------------------------------------
+FORT KOCHI VILLAGE
+   /\       /\        /\
+  /__\     /__\      /__\
+  |[]|_____|  |_______|[]|
+
+Salt air drifts through narrow streets. Beyond the roofs,
+the fishing nets rise against the evening sky. An old
+fisherman watches you from a weathered wooden bench.
+[1] Talk to fisherman   [2] Explore the fishing nets
+[i] Inventory
+> 
+------------------------------------------------------------
+THE CHINESE FISHING NETS
+              /|
+       ______/ |\
+      / / / /  | \
+     /_/_/_/___|__\
+ ~~~~~~~~~~~~~~|~~~~~~~~~~~~
+
+Ropes creak above the water. A rusted tackle box rests
+beneath a coil of rope near the wooden platform.
+[1] Search for the key and travel to the church
+[2] Ask the fisherman for a hint
+[b] Village   [i] Inventory
+> Under the rope you find an old brass key!
+
+------------------------------------------------------------
+ST. FRANCIS CHURCH
+             +
+            /\
+       ____/  \____
+      |  []    []  |
+      |     __     |
+      |____|  |____|
+
+The courtyard is quiet. In this tale, a faded inscription
+beside the church points toward a shrine down a shaded lane.
+[1] Read inscription   [2] Explore the courtyard
+[3] Proceed to shrine  [b] Fishing nets   [i] Inventory
+> The inscription reads: ONE voyage, FIVE lamps, THREE tides.
+Code 153 saved in your inventory.
+> 
+------------------------------------------------------------
+THE HIDDEN TREASURE SHRINE
+        _____________
+       /_____________\
+       |   _______   |
+       |  | ? ? ? |  |
+       |__|___o___|__|
+
+Your old key turns, but a second lock holds the door.
+Three numbered wheels wait beneath a carved lamp.
+Enter the three-digit code.
+[b] Return to church   [i] Inventory
+> Click! The door opens. Warm lamplight spills outside.
+
+------------------------------------------------------------
+KAPPIRI MUTHAPPAN
+           .-.-.
+          ( o o )
+           | ~ |
+         __|   |__
+        /         \
+
+A lamp brightens. A still figure stands beside a chest.
+"You have followed the clues," the guardian says.
+"But finding a treasure does not decide what it is for."
+Inside lie coins, letters, and memories of a distant age.
+
+[1] Take the treasure   [2] Protect the treasure
+[i] Inventory
+> 
+------------------------------------------------------------
+TREASURE HUNTER
+        __________
+       /_________/|
+       |  * * *  ||
+       |____o____|/
+
+You lift the chest. The guardian steps aside in silence.
+At dawn you leave with a fortune, wondering which stories
+will disappear from Kochi along with its treasure.
+[1] Continue
+> 

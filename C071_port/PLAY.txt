@@ -1,0 +1,76 @@
+A WALK THROUGH KOCHI: THE LOST TREASURE OF KAPPIRI MUTHAPPAN
+
+Target: NUCLEO-C071RB, USART2 PA2/PA3 through ST-LINK virtual COM port.
+Serial: 115200 baud, 8 data bits, no parity, 1 stop bit, no flow control.
+Disable terminal local echo: the firmware echoes typed characters.
+Every command now requires Enter. CR, LF and CRLF are supported.
+Backspace/Delete edits a command; maximum length is 31 characters.
+
+INSTALL
+Stop the current debug session before replacing files.
+Run these commands in macOS Terminal:
+
+cp /Users/pettruskonnoth/Documents/programming/stm32Cube/Uart_C071/Core/Src/main.c /Users/pettruskonnoth/Documents/programming/stm32Cube/Uart_C071/Core/Src/main.c.before-kochi
+cp /Users/pettruskonnoth/Downloads/myUSART2app/C071_port/main.c /Users/pettruskonnoth/Documents/programming/stm32Cube/Uart_C071/Core/Src/main.c
+cp /Users/pettruskonnoth/Downloads/myUSART2app/C071_port/kochi_game.c /Users/pettruskonnoth/Documents/programming/stm32Cube/Uart_C071/Core/Src/kochi_game.c
+cp /Users/pettruskonnoth/Downloads/myUSART2app/C071_port/kochi_game.h /Users/pettruskonnoth/Documents/programming/stm32Cube/Uart_C071/Core/Inc/kochi_game.h
+
+Refresh the project in STM32CubeIDE. Clean, build, and debug.
+Keep Drivers/CMSIS excluded from compilation, as in the working project.
+The new kochi_game.c must be included in the build under Core/Src.
+Open the serial terminal before resuming the debugger to see the title.
+If the title was missed, press the board's RESET button.
+No additional CubeMX peripherals or settings are required.
+Custom main.c logic is within USER CODE blocks for regeneration.
+Keep CubeMX's 'Keep User Code when re-generating' option enabled.
+uart_game.inc and tests are development files; do not copy them to the MCU project.
+
+CONTROLS
+Use numbered choices shown in each scene.
+i / inventory: view collected items during exploration/dialogue/puzzle.
+b: close inventory or go back where offered.
+help: controls; look: repeat the current scene.
+r: restart from Game Over, clearing all inventory and clues.
+q: quit from the main menu or Game Over. RESET starts again after quitting.
+
+NORMAL WALKTHROUGH (press Enter after each choice)
+1 -> Start
+1 -> Normal
+1 -> Talk to fisherman and collect treasure clue
+1 -> Return to village
+2 -> Explore fishing nets
+2 -> Optional hint
+1 -> Find key and travel to church
+1 -> Read inscription; save code 153
+3 -> Proceed to shrine
+153 -> Open the door
+1 -> Treasure Hunter ending OR 2 -> Guardian of Kochi ending
+1 -> Game Over
+r -> Main menu OR q -> Quit
+
+DEMO WALKTHROUGH
+1 -> 2 -> 153 -> 1 or 2 -> 1
+Demo begins at the shrine with the key and both clues.
+The fisherman and inscription are optional discoveries; a known correct code
+can unlock the shrine without reading the inscription. The key is required.
+Inventory preserves the exact caller scene and does not reset progress.
+
+VALIDATION
+Full Cortex-M0+ firmware compiled and linked with installed STM32 GCC 14.3,
+the generated C071 startup, HAL/BSP sources, and linker script.
+Size: text 22668 bytes, data 32 bytes, bss 2056 bytes (includes reserved
+heap/stack sections). This is a build result, not a measured stack-use bound.
+No hardware flash was performed by the assistant.
+Host tests passed with AddressSanitizer and UndefinedBehaviorSanitizer:
+normal/demo paths, both endings, key gate, inventory returns, wrong codes,
+restart/quit, invalid commands, CR/LF/CRLF, backspace, long input,
+ring buffer wrap/overflow, and UART error recovery.
+
+From the myUSART2app directory, rerun host tests with:
+clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined C071_port/tests/test_game.c -o /tmp/kochi_test_game
+/tmp/kochi_test_game
+clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined C071_port/tests/test_terminal.c -o /tmp/kochi_test_terminal
+/tmp/kochi_test_terminal
+
+This game's dialogue and puzzles are fictional, inspired by the supplied
+Fort Kochi game description, state-machine image, and flow PDF.
